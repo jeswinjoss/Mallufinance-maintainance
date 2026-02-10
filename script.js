@@ -1,55 +1,52 @@
 /**
  * Mallu Finance Maintenance Page Script
- * Handles Background Canvas Animation
+ * Theme: Professional White & Gold Finance Animation
  */
 
-// --- Financial Background Animation (Canvas) ---
 const canvas = document.getElementById('finance-bg');
 const ctx = canvas.getContext('2d');
 
 let width, height;
 let lines = [];
 
+// Resize and handle High DPI displays
 function resize() {
-    // Device Pixel Ratio optimization for sharper rendering on mobile/retina screens
     const dpr = window.devicePixelRatio || 1;
-    
     width = window.innerWidth;
     height = window.innerHeight;
-    
+
     canvas.width = width * dpr;
     canvas.height = height * dpr;
-    
-    // Scale context to match DPR
     ctx.scale(dpr, dpr);
-    
-    // Set CSS size to match logical pixels
+
     canvas.style.width = width + 'px';
     canvas.style.height = height + 'px';
-    
+
     initLines();
 }
 
-class FinanceLine {
-    constructor(yBase, color, speed, amplitude) {
+class FinanceWave {
+    constructor(yBase, color, speed, amplitude, frequency) {
         this.yBase = yBase;
         this.color = color;
         this.speed = speed;
         this.amplitude = amplitude;
+        this.frequency = frequency;
         this.offset = Math.random() * 100;
         this.points = [];
-        // Create points across the screen
-        for (let x = 0; x <= width + 50; x += 50) {
+        // Create points with narrower spacing for smoother curves
+        for (let x = 0; x <= width + 100; x += 25) {
             this.points.push({ x: x, y: this.yBase });
         }
     }
 
     update(time) {
-        // Move points to simulate a graph
         this.points.forEach((point, index) => {
-            // Use sine waves to simulate market fluctuations
-            const wave1 = Math.sin((point.x * 0.01) + (time * this.speed) + this.offset);
-            const wave2 = Math.cos((point.x * 0.02) - (time * this.speed * 0.5));
+            // Complex wave composed of multiple sine waves to simulate organic market movement
+            const wave1 = Math.sin((point.x * this.frequency) + (time * this.speed) + this.offset);
+            const wave2 = Math.cos((point.x * this.frequency * 0.5) - (time * this.speed * 0.5));
+            
+            // Apply movement
             point.y = this.yBase + (wave1 * this.amplitude) + (wave2 * this.amplitude * 0.5);
         });
     }
@@ -57,50 +54,56 @@ class FinanceLine {
     draw(ctx) {
         ctx.beginPath();
         ctx.moveTo(this.points[0].x, this.points[0].y);
-        
-        // Smooth bezier curves between points
+
+        // Cubic Bezier interpolation for ultra-smooth lines
         for (let i = 0; i < this.points.length - 1; i++) {
             const p0 = this.points[i];
             const p1 = this.points[i + 1];
-            const cp = { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2 };
-            ctx.quadraticCurveTo(p0.x, p0.y, cp.x, cp.y);
+            const cpX = (p0.x + p1.x) / 2;
+            const cpY = (p0.y + p1.y) / 2;
+            ctx.quadraticCurveTo(p0.x, p0.y, cpX, cpY);
         }
-        
+
+        // Close the shape to fill the bottom area
         ctx.lineTo(width, height);
         ctx.lineTo(0, height);
         ctx.closePath();
-        
+
         ctx.fillStyle = this.color;
         ctx.fill();
-        
-        // Draw the top line thicker for emphasis
+
+        // Draw the top stroke
         ctx.beginPath();
         ctx.moveTo(this.points[0].x, this.points[0].y);
-         for (let i = 0; i < this.points.length - 1; i++) {
+        for (let i = 0; i < this.points.length - 1; i++) {
             const p0 = this.points[i];
             const p1 = this.points[i + 1];
-            const cp = { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2 };
-            ctx.quadraticCurveTo(p0.x, p0.y, cp.x, cp.y);
+            const cpX = (p0.x + p1.x) / 2;
+            const cpY = (p0.y + p1.y) / 2;
+            ctx.quadraticCurveTo(p0.x, p0.y, cpX, cpY);
         }
-        ctx.lineWidth = 2;
-        // Increase opacity for the stroke dynamically using Regex to replace the alpha channel
-        // This ensures the stroke is visible against the white background
-        ctx.strokeStyle = this.color.replace(/[^,]+(?=\))/, '0.4'); 
+        
+        // Make stroke slightly darker/more opaque than the fill for definition
+        ctx.lineWidth = 1.5;
+        // Extract RGB and increase Alpha for stroke
+        let strokeColor = this.color.replace(/[^,]+(?=\))/, '0.3'); 
+        ctx.strokeStyle = strokeColor;
         ctx.stroke();
     }
 }
 
 function initLines() {
     lines = [];
-    // Add layers of waves
-    // Theme: Premium Amber/Gold on White Background
+    // Theme: White Background friendly colors (Gold/Amber/Slate)
     
-    // Deep Amber - Bottom Layer
-    lines.push(new FinanceLine(height * 0.8, 'rgba(217, 119, 6, 0.08)', 0.002, 30));
-    // Bright Gold - Middle Layer
-    lines.push(new FinanceLine(height * 0.75, 'rgba(245, 158, 11, 0.08)', 0.003, 50));
-    // Soft Yellow - Top Layer
-    lines.push(new FinanceLine(height * 0.9, 'rgba(251, 191, 36, 0.1)', 0.001, 20));
+    // 1. Back Layer (Subtle Slate/Gold mix)
+    lines.push(new FinanceWave(height * 0.85, 'rgba(203, 213, 225, 0.2)', 0.0005, 40, 0.005));
+    
+    // 2. Middle Layer (Soft Amber)
+    lines.push(new FinanceWave(height * 0.8, 'rgba(251, 191, 36, 0.1)', 0.0008, 35, 0.008));
+    
+    // 3. Front Layer (Primary Gold Brand Color)
+    lines.push(new FinanceWave(height * 0.9, 'rgba(245, 158, 11, 0.15)', 0.001, 25, 0.01));
 }
 
 function animate() {

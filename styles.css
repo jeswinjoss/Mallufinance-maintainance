@@ -1,43 +1,52 @@
-/* Custom Animations and Overrides */
+/* Custom Animations and Design Overrides */
 
 /* Floating animation for the logo */
 @keyframes float {
     0% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-12px); }
     100% { transform: translateY(0px); }
 }
 
 .animate-float {
-    animation: float 4s ease-in-out infinite;
+    animation: float 5s ease-in-out infinite;
 }
 
-/* Subtle Glassmorphism Card Enhancement - Light Theme */
+/* Professional Glassmorphism Card - Optimized for White Theme */
 .glass-card {
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05); /* Softer shadow for professional white theme */
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.05), /* Soft ambient shadow */
+        0 0 0 1px rgba(255, 255, 255, 1);      /* White border simulation */
 }
 
-/* Custom Scrollbar for aesthetic */
+/* Input focus ring refinement */
+input:focus {
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15);
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
 }
 ::-webkit-scrollbar-track {
-    background: #f1f5f9; /* slate-100 */
+    background: #ffffff;
 }
 ::-webkit-scrollbar-thumb {
-    background: #cbd5e1; /* slate-300 */
-    border-radius: 4px;
+    background: #e2e8f0;
+    border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8; /* slate-400 */
+    background: #cbd5e1;
 }
 
-/* Input Autofill Fix for Light Theme */
+/* Autofill Styling Fix for clean white look */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 30px #ffffff inset !important; /* white */
-    -webkit-text-fill-color: #0f172a !important; /* slate-900 */
+    -webkit-box-shadow: 0 0 0 30px #ffffff inset !important;
+    -webkit-text-fill-color: #1e293b !important;
     transition: background-color 5000s ease-in-out 0s;
 }
