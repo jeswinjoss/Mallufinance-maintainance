@@ -1,38 +1,7 @@
 /**
  * Mallu Finance Maintenance Page Script
- * Handles Countdown Timer and Background Canvas Animation
+ * Handles Background Canvas Animation
  */
-
-// --- Countdown Timer Logic ---
-const targetDate = new Date();
-targetDate.setDate(targetDate.getDate() + 3); // Set target to 3 days from now
-
-function updateCountdown() {
-    const now = new Date().getTime();
-    const distance = targetDate - now;
-
-    if (distance < 0) {
-        document.getElementById("countdown").innerHTML = "<div class='text-amber-600 font-bold text-xl'>We are live! Refresh the page.</div>";
-        return;
-    }
-
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-    // Helper to pad zeros
-    const pad = (n) => n < 10 ? '0' + n : n;
-
-    document.getElementById("days").innerText = pad(days);
-    document.getElementById("hours").innerText = pad(hours);
-    document.getElementById("minutes").innerText = pad(minutes);
-    document.getElementById("seconds").innerText = pad(seconds);
-}
-
-setInterval(updateCountdown, 1000);
-updateCountdown();
-
 
 // --- Financial Background Animation (Canvas) ---
 const canvas = document.getElementById('finance-bg');

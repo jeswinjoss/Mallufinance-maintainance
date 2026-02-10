@@ -13,7 +13,7 @@
 
 /* Subtle Glassmorphism Card Enhancement - Light Theme */
 .glass-card {
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05); /* Softer shadow for professional white theme */
     border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
