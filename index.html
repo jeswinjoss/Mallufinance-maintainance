@@ -3,88 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mallu Finance | Under Maintenance</title>
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
+    <title>Mallu Finance - Maintenance</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Feather Icons -->
-    <script src="https://unpkg.com/feather-icons"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#0f172a',
-                            primary: '#2563eb',
-                            accent: '#7c3aed',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" defer></script>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased overflow-hidden h-screen flex flex-col relative">
-    
-    <!-- Background Elements -->
-    <div class="absolute top-0 right-0 -z-10 w-[600px] h-[600px] bg-blue-100/50 rounded-full blur-3xl opacity-60 pointer-events-none animate-pulse-slow"></div>
-    <div class="absolute bottom-0 left-0 -z-10 w-[400px] h-[400px] bg-purple-100/50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+<body class="bg-white text-slate-900 font-['Outfit'] overflow-hidden selection:bg-amber-500 selection:text-white">
 
-    <!-- Main Content -->
-    <main class="flex-grow flex items-center justify-center px-6">
-        <div class="max-w-2xl w-full text-center">
-            <!-- Brand Logo -->
-            <div class="inline-flex items-center gap-2 mb-10">
-                <div class="w-12 h-12 bg-brand-primary text-white rounded-xl flex items-center justify-center shadow-lg">
-                    <span class="font-serif font-bold text-3xl">M</span>
-                </div>
-                <span class="text-3xl font-serif font-bold text-slate-900 tracking-tight">
-                    Mallu<span class="text-brand-primary">Finance</span>
-                </span>
-            </div>
+    <!-- Background Animation Canvas -->
+    <!-- Opacity set to 100 but colors inside canvas are subtle for white theme -->
+    <canvas id="finance-bg" class="absolute top-0 left-0 w-full h-full z-0 opacity-100"></canvas>
 
-            <!-- Illustration Icon -->
-            <div class="mb-8 flex justify-center">
-                <div class="w-24 h-24 bg-white rounded-full shadow-xl flex items-center justify-center text-brand-primary animate-bounce-slow">
-                    <i data-feather="settings" class="w-10 h-10 animate-spin-slow"></i>
-                </div>
+    <!-- Overlay Gradient (Subtle fade for white theme to ensure text readability at edges) -->
+    <div class="absolute top-0 left-0 w-full h-full z-1 bg-gradient-to-b from-white/80 via-white/20 to-white/80 z-0 pointer-events-none"></div>
+
+    <!-- Main Content Container -->
+    <!-- min-h-[100dvh] ensures perfect centering on mobile devices with dynamic toolbars -->
+    <main class="relative z-10 min-h-[100dvh] flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8">
+        
+        <!-- Glassmorphism Card -->
+        <div class="glass-card max-w-2xl w-full p-8 md:p-12 rounded-3xl border border-slate-200 shadow-xl backdrop-blur-xl bg-white/70 text-center transform transition-all duration-500 hover:scale-[1.01]">
+            
+            <!-- Logo Section -->
+            <div class="relative inline-block mb-8 group">
+                <!-- Logo Glow Animation -->
+                <div class="absolute -inset-1 bg-gradient-to-r from-amber-400 to-yellow-300 rounded-full blur opacity-40 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                <img src="logo.png" alt="Mallu Finance Logo" class="relative w-24 h-24 md:w-32 md:h-32 rounded-full border-4 border-white shadow-lg object-cover animate-float mx-auto">
             </div>
 
             <!-- Text Content -->
-            <h1 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-6">
-                We are currently <br/>
-                <span class="text-brand-primary">Under Maintenance</span>
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-amber-600 via-slate-900 to-amber-600">
+                We are upgrading our vault.
             </h1>
-            <p class="text-lg text-slate-600 mb-10 leading-relaxed max-w-lg mx-auto">
-                We're upgrading our financial systems to serve you better. We'll be back online shortly with improved features and smoother experiences.
+            <p class="text-slate-600 text-lg md:text-xl mb-8 leading-relaxed">
+                Mallu Finance is currently undergoing scheduled maintenance to bring you smarter, faster, and more secure financial tools.
             </p>
 
-            <!-- Contact / CTA -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="mailto:info@themallu.online" class="flex items-center gap-2 px-8 py-3 bg-brand-primary text-white rounded-xl font-semibold hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-500/30">
-                    <i data-feather="mail" class="w-4 h-4"></i>
-                    Contact Support
-                </a>
-                <a href="#" class="px-8 py-3 bg-white text-slate-700 border border-slate-200 rounded-xl font-semibold hover:border-brand-primary hover:text-brand-primary transition-all">
-                    Check Status
-                </a>
+            <!-- Countdown Timer -->
+            <div class="flex flex-wrap justify-center gap-4 mb-10" id="countdown">
+                <div class="flex flex-col items-center bg-white rounded-lg p-3 w-20 border border-slate-200 shadow-sm">
+                    <span class="text-2xl font-bold text-amber-600" id="days">00</span>
+                    <span class="text-xs text-slate-500 uppercase tracking-wider">Days</span>
+                </div>
+                <div class="flex flex-col items-center bg-white rounded-lg p-3 w-20 border border-slate-200 shadow-sm">
+                    <span class="text-2xl font-bold text-amber-600" id="hours">00</span>
+                    <span class="text-xs text-slate-500 uppercase tracking-wider">Hours</span>
+                </div>
+                <div class="flex flex-col items-center bg-white rounded-lg p-3 w-20 border border-slate-200 shadow-sm">
+                    <span class="text-2xl font-bold text-amber-600" id="minutes">00</span>
+                    <span class="text-xs text-slate-500 uppercase tracking-wider">Mins</span>
+                </div>
+                <div class="flex flex-col items-center bg-white rounded-lg p-3 w-20 border border-slate-200 shadow-sm">
+                    <span class="text-2xl font-bold text-amber-600" id="seconds">00</span>
+                    <span class="text-xs text-slate-500 uppercase tracking-wider">Secs</span>
+                </div>
+            </div>
+
+            <!-- Notify Form -->
+            <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-8" onsubmit="event.preventDefault(); alert('You have been subscribed!');">
+                <!-- Input: Adjusted for light theme -->
+                <input type="email" placeholder="Enter your email for updates" class="flex-1 bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-base rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 block w-full p-3 transition-all outline-none shadow-sm" required>
+                <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3 px-6 rounded-lg transition-all shadow-lg shadow-amber-600/20 flex items-center justify-center gap-2 group">
+                    Notify Me
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </form>
+
+            <!-- Footer Socials -->
+            <div class="flex justify-center gap-6 text-slate-400">
+                <a href="#" class="hover:text-amber-600 transition-colors transform hover:scale-110"><i class="fa-brands fa-twitter text-xl"></i></a>
+                <a href="#" class="hover:text-amber-600 transition-colors transform hover:scale-110"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                <a href="#" class="hover:text-amber-600 transition-colors transform hover:scale-110"><i class="fa-brands fa-instagram text-xl"></i></a>
             </div>
         </div>
-    </main>
 
-    <!-- Footer -->
-    <footer class="py-6 text-center text-slate-400 text-sm">
-        <p>&copy; <span id="year"></span> Mallu Finance. Licensed Financial Partner.</p>
-    </footer>
+        <!-- Footer Text -->
+        <footer class="absolute bottom-4 w-full text-center text-slate-400 text-sm">
+            &copy; 2026 Mallu Finance. All rights reserved.
+        </footer>
+    </main>
 
     <script src="script.js"></script>
 </body>

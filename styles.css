@@ -1,40 +1,43 @@
-/* 
-  Tailwind CSS is used for main styling.
-  Custom animations and overrides below.
-*/
+/* Custom Animations and Overrides */
 
-html, body {
-    height: 100%;
-    overflow: hidden; /* Prevent scrolling on maintenance page */
+/* Floating animation for the logo */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
 }
 
-/* Animation for slow background pulse */
-@keyframes pulse-slow {
-    0%, 100% { opacity: 0.6; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(1.05); }
+.animate-float {
+    animation: float 4s ease-in-out infinite;
 }
 
-.animate-pulse-slow {
-    animation: pulse-slow 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+/* Subtle Glassmorphism Card Enhancement - Light Theme */
+.glass-card {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
-/* Slow spin for the settings icon */
-@keyframes spin-slow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+/* Custom Scrollbar for aesthetic */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9; /* slate-100 */
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1; /* slate-300 */
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8; /* slate-400 */
 }
 
-.animate-spin-slow {
-    animation: spin-slow 8s linear infinite;
+/* Input Autofill Fix for Light Theme */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px #ffffff inset !important; /* white */
+    -webkit-text-fill-color: #0f172a !important; /* slate-900 */
+    transition: background-color 5000s ease-in-out 0s;
 }
-
-/* Gentle bounce for the icon container */
-@keyframes bounce-slow {
-    0%, 100% { transform: translateY(-5%); }
-    50% { transform: translateY(5%); }
-}
-
-.animate-bounce-slow {
-    animation: bounce-slow 3s ease-in-out infinite;
-}
-
